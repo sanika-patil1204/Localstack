@@ -278,7 +278,7 @@ jobs:
       - test
     steps:
       - name: Push to Tinybird
-        uses: localstack/tinybird-workflow-push@v3
+        uses: localstack/tinybird-workflow-push@v4
         with:
           # differentiate between "acceptance only" and "proper / full" runs
           workflow_id: ${{ (inputs.onlyAcceptanceTests == true || github.event_name == 'push') && 'tests_acceptance' || 'tests_full' }}
@@ -296,7 +296,7 @@ jobs:
     if: always() && !failure() && !cancelled()
     needs: push
     steps:
-      - uses: geekyeggo/delete-artifact@v5
+      - uses: geekyeggo/delete-artifact@v6
         with:
           # delete the docker images shared within the jobs (storage on GitHub is expensive)
           name: |

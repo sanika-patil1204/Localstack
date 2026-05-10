@@ -142,7 +142,7 @@ jobs:
 
       - name: "Determine Companion Ref"
         id: determine-companion-ref
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.PRO_ACCESS_TOKEN }}
           result-encoding: string
@@ -366,7 +366,7 @@ jobs:
     needs: publish-pro-test-results
     steps:
       - name: Push to Tinybird
-        uses: localstack/tinybird-workflow-push@v3
+        uses: localstack/tinybird-workflow-push@v4
         with:
           workflow_id: "tests_pro_integration"
           tinybird_token: ${{ secrets.TINYBIRD_CI_TOKEN }}
